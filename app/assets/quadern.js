@@ -13,6 +13,7 @@
 
   const seen = new WeakSet();
   const attached = new WeakSet();
+  const edited = new WeakSet();
   const systemDark = matchMedia('(prefers-color-scheme: dark)');
 
   let mobile = true;
@@ -263,7 +264,11 @@
     }, true);
 
     for (const type of ['change', 'input']) {
-      d.addEventListener(type, e => { if (e.isTrusted) forget(); }, true);
+      d.addEventListener(type, e => {
+        if (!e.isTrusted) return;
+        edited.add(d);
+        forget();
+      }, true);
     }
     d.addEventListener('invalid', forget, true);
   }
@@ -375,6 +380,8 @@
     checkSaved();
   }
 
+  // La app lo consulta antes de actualizarse
+  window.qmBusy = () => !!saving || [outer(), inner()].some(d => d && edited.has(d));
   window.qmSetDark = value => { dark = value; sync(); };
   if (typeof window.qmDark !== 'boolean') {
     systemDark.addEventListener('change', e => window.qmSetDark(e.matches));

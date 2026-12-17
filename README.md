@@ -30,6 +30,14 @@ export KEYSTORE=quadern-go.jks KEYSTORE_PASS=...
 ./build.sh
 ```
 
+## Actualizaciones
+
+La app consulta `descargas/version.json` al abrirse. Para publicar una versión:
+
+1. Sube `versionCode` y `versionName` en `app/AndroidManifest.xml`.
+2. Ejecuta `./build.sh` con la misma clave de firma de siempre.
+3. Sube los cambios a `main`.
+
 ## Al guardar
 
 Después de pulsar Emmagatzemar, el script espera la respuesta de qBid. Si va bien, vuelve a la agenda. Si hay un error, o las horas no coinciden con las que habías puesto, se queda en el día.

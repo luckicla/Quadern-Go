@@ -41,5 +41,8 @@ head = f"""// ==UserScript==
 with open('descargas/quadern-go.user.js', 'w', encoding='utf-8') as f:
     f.write(head + js.replace('__CSS__', json.dumps(css, ensure_ascii=False)))
 PY
+code=$(sed -n 's/.*versionCode="\([^"]*\)".*/\1/p' app/AndroidManifest.xml)
+hash=$(sha256sum descargas/quadern-go.apk | cut -d' ' -f1)
+printf '{\n  "versionCode": %s,\n  "versionName": "%s",\n  "sha256": "%s"\n}\n' "$code" "$version" "$hash" > descargas/version.json
 (cd descargas && sha256sum quadern-go.apk quadern-go.user.js > SHA256SUMS)
 ls -l descargas

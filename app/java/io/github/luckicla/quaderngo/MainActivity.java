@@ -12,7 +12,10 @@ public class MainActivity extends Activity {
 
     static final String HOME = "https://www.empresaiformacio.org/sBid/";
 
+    static boolean visible;
+
     private WebView web;
+    private Updater updater;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -35,6 +38,9 @@ public class MainActivity extends Activity {
         web.setBackgroundColor(getColor(R.color.fons));
         setContentView(web);
         web.loadUrl(HOME);
+
+        updater = new Updater(this);
+        updater.check();
     }
 
     // Girar el móvil o cambiar de tema no recarga la página, así no se pierden horas a medias
@@ -49,6 +55,23 @@ public class MainActivity extends Activity {
 
     static boolean isDark(Configuration config) {
         return (config.uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        visible = true;
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        visible = false;
+        if (!updater.hasSilentUpdate()) return;
+        // instalar cierra la app: solo si no hay nada a medio escribir
+        web.evaluateJavascript("!!window.qmBusy && qmBusy()", busy -> {
+            if ("false".equals(busy) && !visible) updater.install();
+        });
     }
 
     @Override
