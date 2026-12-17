@@ -3,115 +3,158 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quadern Go: qBid en el móvil, sin pelearte</title>
-<meta name="description" content="App no oficial para apuntar las horas de prácticas en qBid desde el móvil. Abre la web real, empresaiformacio.org.">
+<title>Quadern Go: qBid adaptado al móvil</title>
+<meta name="description" content="App no oficial para registrar las horas de prácticas en qBid desde el móvil. Se conecta a la web real, empresaiformacio.org.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="web/icona.svg">
 <link rel="stylesheet" href="web/estilo.css">
 </head>
 <body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
 
-<header class="portada">
-  <div class="texto">
-    <h1>qBid en el móvil, sin pelearte con él</h1>
-    <p class="entrada">Quadern Go coge la web de qBid y la deja usable en una pantalla pequeña. Entras, apuntas las horas, guardas y vuelves a la agenda. Ya está.</p>
-    <p class="botones">
-      <a class="boton" href="descargas/quadern-go.apk" download>Descargar para Android</a>
-      <a class="enlace" href="#iphone">Tengo un iPhone</a>
-    </p>
-    <p class="aviso"><strong>No es una app oficial.</strong> No la hace el Gobierno, ni la Generalitat, ni las Cámaras. Pero se conecta a la página real, <a href="https://www.empresaiformacio.org/sBid/">empresaiformacio.org</a>, con tu usuario de siempre.</p>
-  </div>
+<p class="franja"><span class="ancho">Web independiente. <strong>No es una página oficial</strong> ni pertenece a ninguna administración.</span></p>
 
-  <div class="prueba">
-    <div class="movil" id="movil">
-      <div class="barra"><span id="titulo">‹ Agenda</span></div>
-      <div class="pantalla" id="dia">
-        <p class="fecha">Jueves 17</p>
-        <label>Montar equipos <select><option>0 h</option><option selected>4 h</option></select></label>
-        <label>Atender incidencias <select><option>0 h</option><option selected>2 h</option></select></label>
-        <button type="button" id="guardar">Emmagatzemar</button>
-      </div>
-      <div class="pantalla" id="agenda" hidden>
-        <div class="mes" id="mes"></div>
-        <p class="hecho" role="status" id="hecho"></p>
-        <button type="button" class="otra" id="otra">Probar otra vez</button>
-      </div>
-    </div>
-    <p class="pie">Pruébalo: dale a Emmagatzemar. Es una demo con datos inventados.</p>
+<header class="cabecera">
+  <div class="ancho">
+    <a class="marca" href="./"><img src="web/icona.svg" width="44" height="44" alt=""> Quadern Go</a>
+    <nav aria-label="Secciones">
+      <a href="#funciona">Cómo funciona</a>
+      <a href="#seguridad">Seguridad</a>
+      <a href="#android">Android</a>
+      <a href="#iphone">iPhone</a>
+    </nav>
   </div>
 </header>
 
-<main>
-  <section>
-    <h2>Qué cambia</h2>
-    <ul class="cambios">
-      <li><strong>Guardas y vuelves a la agenda.</strong> Si qBid da un error, te quedas en el día para arreglarlo.</li>
-      <li><strong>El inicio de sesión cabe en la pantalla.</strong> Puedes ver la contraseña que escribes, y recuperarla sigue funcionando igual.</li>
-      <li><strong>Letra y botones de tamaño normal.</strong> Se acabó hacer zoom para acertar un desplegable.</li>
-      <li><strong>Modo oscuro</strong> si tu móvil lo tiene puesto.</li>
-      <li><strong>Botón Web.</strong> Si algo no te cuadra, vuelves a la página original con un toque.</li>
-    </ul>
+<main id="contenido">
+  <div class="portada">
+    <div class="ancho">
+      <div class="texto">
+        <h1>Registra tus horas de prácticas desde el móvil</h1>
+        <p class="entrada">Quadern Go adapta la web de qBid a pantallas pequeñas. Entras con tu usuario de siempre, apuntas las horas y, al guardar, vuelves a la agenda.</p>
+        <p class="botones">
+          <a class="boton" href="descargas/quadern-go.apk" download>Descargar para Android</a>
+          <a class="boton claro" href="iphone/">Poner en iPhone</a>
+        </p>
+        <p class="nota">gratis, sin anuncios y sin registrarte en ningún sitio</p>
+      </div>
+      <div class="prueba">
+        <div class="movil">
+          <div class="barra"><span id="titulo">‹ Agenda</span></div>
+          <div class="pantalla" id="dia">
+            <p class="fecha">Jueves 17</p>
+            <label>Montar equipos <select><option>0 h</option><option selected>4 h</option></select></label>
+            <label>Atender incidencias <select><option>0 h</option><option selected>2 h</option></select></label>
+            <button type="button" id="guardar">Emmagatzemar</button>
+          </div>
+          <div class="pantalla" id="agenda" hidden>
+            <div class="mes" id="mes"></div>
+            <p class="hecho" role="status" id="hecho"></p>
+            <button type="button" class="otra" id="otra">Probar otra vez</button>
+          </div>
+        </div>
+        <p class="pie">Demostración con datos inventados. Pulsa Emmagatzemar.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="ancho" id="funciona">
+    <div class="lado">
+      <h2>Cómo funciona</h2>
+      <p class="nota">es qBid, pero que se deja usar</p>
+    </div>
+    <div>
+      <p>La app es un navegador que solo abre qBid. Cuando la página carga, le aplica un diseño para móvil y añade un botón para volver a la agenda. Las horas se guardan en qBid, así que desde el ordenador verás lo mismo.</p>
+      <ul>
+        <li><strong>Vuelta automática a la agenda.</strong> Si qBid devuelve un error, te quedas en el día para corregirlo.</li>
+        <li><strong>Inicio de sesión más claro.</strong> Puedes ver la contraseña mientras la escribes. La recuperación de contraseña es la de qBid.</li>
+        <li><strong>Letra y botones legibles</strong>, sin tener que hacer zoom.</li>
+        <li><strong>Modo claro u oscuro</strong>, según tengas el móvil.</li>
+        <li><strong>Botón Web</strong> para ver la página original cuando quieras.</li>
+      </ul>
+    </div>
   </section>
 
-  <section>
-    <h2>Cómo funciona</h2>
-    <p>Por dentro es un navegador que solo abre qBid. Cuando la página carga, la app le pone otro diseño encima y le añade el botón de la agenda. Las horas se guardan donde siempre, en qBid: si entras desde el ordenador, las verás igual.</p>
+  <section class="ancho" id="seguridad">
+    <div class="lado">
+      <h2>Seguridad y privacidad</h2>
+      <p class="nota">no me creas a mí, mira el código</p>
+    </div>
+    <div>
+      <p>Quadern Go es segura, y se puede comprobar:</p>
+      <ul>
+        <li>Tu usuario y tu contraseña van directos a <a href="https://www.empresaiformacio.org/sBid/">empresaiformacio.org</a>, la página real, con conexión cifrada. No hay ningún servidor intermedio.</li>
+        <li>La app no guarda tu contraseña ni recoge datos tuyos. La web de qBid sí usa sus propias cookies.</li>
+        <li>El único permiso que pide es el acceso a Internet.</li>
+        <li>El <a href="https://github.com/luckicla/Quadern-Go">código es público</a> y cualquiera puede revisarlo.</li>
+      </ul>
+      <div class="recuadro">
+        <h3>No es una app oficial</h3>
+        <p>No la hacen ni la avalan el Gobierno, la Generalitat de Catalunya ni el Consell General de Cambres. Es un proyecto independiente que se conecta a la página real de qBid.</p>
+      </div>
+    </div>
   </section>
 
-  <section id="seguridad">
-    <h2>¿Es segura?</h2>
-    <p>Sí, y no hace falta que te lo creas porque sí:</p>
-    <ul>
-      <li>Tu usuario y tu contraseña van directos a empresaiformacio.org por conexión cifrada. No pasan por ningún servidor nuestro, porque no tenemos.</li>
-      <li>La app no guarda tu contraseña ni recoge datos tuyos. Eso sí, la web de qBid usa sus propias cookies.</li>
-      <li>Solo pide un permiso: Internet. Ni fotos, ni contactos, ni ubicación.</li>
-      <li>Todo el código <a href="https://github.com/luckicla/Quadern-Go">está en GitHub</a> y lo puede mirar cualquiera.</li>
-    </ul>
-    <p>Descárgala solo desde aquí. Si te la pasan por otro lado, no sabes qué te han pasado.</p>
-  </section>
-
-  <section id="android">
-    <h2>Instalar en Android</h2>
-    <p>Necesitas Android 8 o más nuevo.</p>
-    <p class="botones"><a class="boton" href="descargas/quadern-go.apk" download>Descargar para Android</a></p>
-    <ol>
-      <li>Descarga la app con el botón y abre el archivo.</li>
-      <li>Android te pedirá permiso para instalar apps desde el navegador. Actívalo solo para esto; luego puedes quitarlo.</li>
-      <li>Pulsa Instalar y entra con tu usuario de qBid.</li>
-    </ol>
-    <details>
-      <summary>Me sale un aviso de app desconocida</summary>
-      <p>Es normal. Android avisa con las apps que no vienen de Google Play, y esta no está en la tienda. El aviso significa que Google no conoce la app, no que sea ilegal ni que tenga un virus.</p>
-      <p>Si Play Protect te ofrece analizarla, dile que sí. No hace falta desactivar nada. Y si después de analizarla te dice que es dañina, no la instales y <a href="https://github.com/luckicla/Quadern-Go/issues">avísanos</a>.</p>
-    </details>
-    <details>
-      <summary>Ya tenía la versión 1.2</summary>
-      <p>La nueva se instala como una app aparte. Cuando veas que te va bien, desinstala la vieja. Tus horas no se pierden, están en qBid.</p>
-    </details>
-  </section>
-
-  <section id="iphone">
-    <h2>Usarlo en iPhone</h2>
-    <p>Aquí no hay que instalar nada: pones el icono en la pantalla de inicio, como cualquier app, y al tocarlo se abre qBid.</p>
-    <p class="botones"><a class="boton" href="iphone/">Poner el icono en mi iPhone</a></p>
-    <p>El icono abre la web de qBid tal cual. El diseño nuevo y la vuelta automática a la agenda necesitan el extra de abajo, porque Apple no deja cambiar una web desde un icono.</p>
-    <details>
-      <summary>Quiero también el diseño nuevo</summary>
-      <p>Se hace con una extensión gratuita de Safari. Necesitas iOS 16.4 o más nuevo, y todavía está en pruebas.</p>
+  <section class="ancho" id="android">
+    <div class="lado">
+      <h2>Instalación en Android</h2>
+      <p class="nota">dos minutos, contando el aviso</p>
+    </div>
+    <div>
+      <table>
+        <caption>Ficha de la app</caption>
+        <tr><th scope="row">Versión</th><td>1.3</td></tr>
+        <tr><th scope="row">Requisitos</th><td>Android 8 o posterior</td></tr>
+        <tr><th scope="row">Tamaño</th><td>25 KB</td></tr>
+        <tr><th scope="row">Permisos</th><td>Internet</td></tr>
+        <tr><th scope="row">Verificación</th><td><a href="descargas/SHA256SUMS">Huellas SHA-256</a></td></tr>
+      </table>
+      <p class="botones"><a class="boton" href="descargas/quadern-go.apk" download>Descargar para Android</a></p>
       <ol>
-        <li>Instala <a href="https://apps.apple.com/app/userscripts/id1463298887">Userscripts</a> desde la App Store y ábrela una vez.</li>
-        <li>En Ajustes, busca las extensiones de Safari, activa Userscripts y permítele el acceso a empresaiformacio.org.</li>
-        <li>Abre <a href="descargas/quadern-go.user.js">el script</a> en Safari, entra en Userscripts desde el menú de la barra de direcciones y pulsa para instalarlo.</li>
-        <li>Toca el icono de Quadern Go. Arriba verás la barra azul.</li>
+        <li>Descarga la app y abre el archivo.</li>
+        <li>Android te pedirá permiso para instalar apps desde el navegador. Actívalo y, cuando acabes, puedes quitarlo.</li>
+        <li>Pulsa Instalar y entra con tu usuario de qBid.</li>
       </ol>
-      <p>Si algo falla, <a href="https://github.com/luckicla/Quadern-Go/issues">cuéntalo aquí</a>.</p>
-    </details>
+      <details>
+        <summary>Me sale un aviso de app desconocida</summary>
+        <p>Android avisa con las apps que no vienen de Google Play, y esta no está en la tienda. El aviso significa que Google no conoce la app, no que sea ilegal ni que tenga un virus.</p>
+        <p>Si Play Protect te ofrece analizarla, acepta. No hace falta desactivar nada. Si después del análisis te dice que es dañina, no la instales y <a href="https://github.com/luckicla/Quadern-Go/issues">avísame</a>.</p>
+      </details>
+      <details>
+        <summary>Ya tenía la versión 1.2</summary>
+        <p>La nueva se instala como una app aparte. Cuando veas que te va bien, desinstala la anterior. Tus horas no se pierden, están en qBid.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="ancho" id="iphone">
+    <div class="lado">
+      <h2>Uso en iPhone</h2>
+      <p class="nota">aquí no se instala nada</p>
+    </div>
+    <div>
+      <p>Pones el icono en la pantalla de inicio y, al tocarlo, se abre qBid en Safari.</p>
+      <p class="botones"><a class="boton" href="iphone/">Poner el icono en mi iPhone</a></p>
+      <p>El icono abre la web de qBid tal cual. El diseño nuevo y la vuelta automática a la agenda necesitan una extensión, porque Apple no deja modificar una web desde un icono.</p>
+      <details>
+        <summary>Añadir también el diseño nuevo</summary>
+        <p>Necesitas iOS 16.4 o posterior. Esta parte todavía está en pruebas.</p>
+        <ol>
+          <li>Instala <a href="https://apps.apple.com/app/userscripts/id1463298887">Userscripts</a>, gratuita, desde la App Store y ábrela una vez.</li>
+          <li>En Ajustes, busca las extensiones de Safari, activa Userscripts y permítele el acceso a empresaiformacio.org.</li>
+          <li>Abre <a href="descargas/quadern-go.user.js">el script</a> en Safari, entra en Userscripts desde el menú de la barra de direcciones y pulsa para instalarlo.</li>
+          <li>Toca el icono de Quadern Go. Arriba verás la barra azul.</li>
+        </ol>
+      </details>
+    </div>
   </section>
 </main>
 
 <footer>
-  <p>Quadern Go es un proyecto independiente, sin relación con qBid, el Consell General de Cambres ni la Generalitat de Catalunya.</p>
-  <p><a href="https://github.com/luckicla/Quadern-Go">Ver el código</a></p>
+  <div class="ancho">
+    <p><strong>Quadern Go</strong> es un proyecto independiente de <a href="https://github.com/luckicla">luckicla</a>, sin relación con qBid ni con ninguna administración pública.</p>
+    <p><a href="https://github.com/luckicla/Quadern-Go">Código fuente</a> <a href="https://github.com/luckicla/Quadern-Go/issues">Avisar de un fallo</a> <a href="https://www.empresaiformacio.org/sBid/">Web oficial de qBid</a></p>
+  </div>
 </footer>
 
 <script src="web/demo.js"></script>
