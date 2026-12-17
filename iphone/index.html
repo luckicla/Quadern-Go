@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quadern Go</title>
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="../web/icona-iphone.png">
+<link rel="icon" href="../web/icona.svg">
+<script>
+  // El icono guarda la dirección con ?obre, y esa va directa a qBid
+  if (new URLSearchParams(location.search).has('obre')) {
+    location.replace('https://www.empresaiformacio.org/sBid/');
+  } else {
+    history.replaceState(null, '', '?obre');
+  }
+</script>
+<link rel="stylesheet" href="../web/estilo.css">
+</head>
+<body>
+<main class="icono">
+  <img src="../web/icona.svg" width="96" height="96" alt="">
+  <h1>Pon el icono en tu iPhone</h1>
+  <p>Hazlo desde Safari, sin salir de esta página:</p>
+  <ol>
+    <li>Abre el menú Compartir. Si no lo ves, está dentro de los tres puntos.</li>
+    <li>Elige «Añadir a pantalla de inicio».</li>
+    <li>Si sale «Abrir como app web», quítalo.</li>
+    <li>Pulsa Añadir.</li>
+  </ol>
+  <p>Ya está. Al tocar el icono se abre qBid, la página real, en Safari.</p>
+  <p><a href="../#iphone">Volver</a></p>
+</main>
+</body>
+</html>

@@ -160,6 +160,11 @@ details { margin: 0 0 12px; }
 summary { cursor: pointer; font-weight: 700; color: var(--boli); padding: 6px 0; }
 details p { padding-left: 18px; }
 
+details ol { margin-left: 18px; }
+
+.icono { padding-top: 48px; padding-bottom: 48px; }
+.icono h1 { margin: 20px 0 16px; font-size: clamp(40px, 7vw, 60px); }
+
 footer { padding-top: 24px; padding-bottom: 56px; font-size: 16px; }
 footer p { max-width: 44em; margin: 0 0 8px; }
 

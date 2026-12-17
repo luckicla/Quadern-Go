@@ -8,7 +8,7 @@ qBid adaptado al móvil. La app abre la web real (`empresaiformacio.org`) y le c
 
 - Web y descargas: https://luckicla.github.io/Quadern-Go/
 - Android 8 o superior: `descargas/quadern-go.apk`
-- iPhone: `descargas/quadern-go.user.js`, con la extensión [Userscripts](https://apps.apple.com/app/userscripts/id1463298887) en Safari
+- iPhone: icono en la pantalla de inicio, desde https://luckicla.github.io/Quadern-Go/iphone/. El diseño nuevo es opcional y va con `descargas/quadern-go.user.js` y la extensión [Userscripts](https://apps.apple.com/app/userscripts/id1463298887)
 
 ## Qué hay aquí
 
@@ -16,7 +16,7 @@ qBid adaptado al móvil. La app abre la web real (`empresaiformacio.org`) y le c
 | --- | --- |
 | `app/java` | La app de Android: un WebView que solo abre qBid |
 | `app/assets` | El script y los estilos que se aplican a la página |
-| `index.html`, `web/` | La página de descarga |
+| `index.html`, `iphone/`, `web/` | La página de descarga y la del icono para iPhone |
 | `descargas/` | APK, script para iPhone y sus SHA-256 |
 
 ## Compilar
