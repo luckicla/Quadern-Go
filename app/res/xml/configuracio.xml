@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <PreferenceCategory android:title="@string/aspecte">
+        <ListPreference
+            android:defaultValue="auto"
+            android:entries="@array/temes"
+            android:entryValues="@array/temes_valors"
+            android:key="tema"
+            android:title="@string/tema" />
+        <ListPreference
+            android:defaultValue="100"
+            android:entries="@array/mides"
+            android:entryValues="@array/mides_valors"
+            android:key="text"
+            android:title="@string/mida_text" />
+        <ListPreference
+            android:defaultValue=".MainActivity"
+            android:entries="@array/icones"
+            android:entryValues="@array/icones_valors"
+            android:dialogTitle="@string/icona"
+            android:key="icona"
+            android:title="@string/icona" />
+        <Preference
+            android:selectable="false"
+            android:summary="@string/icona_avis" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/agenda">
+        <SwitchPreference
+            android:defaultValue="true"
+            android:key="torna"
+            android:summary="@string/torna_text"
+            android:title="@string/torna" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/actualitzacions">
+        <SwitchPreference
+            android:defaultValue="true"
+            android:key="actualitza"
+            android:summary="@string/automatiques_text"
+            android:title="@string/automatiques" />
+        <Preference
+            android:key="cerca"
+            android:title="@string/cerca" />
+        <Preference
+            android:key="versio"
+            android:selectable="false"
+            android:title="@string/versio" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/sobre">
+        <Preference
+            android:selectable="false"
+            android:summary="@string/no_oficial" />
+        <Preference
+            android:key="web"
+            android:title="@string/web" />
+        <Preference
+            android:key="error"
+            android:title="@string/error" />
+    </PreferenceCategory>
+</PreferenceScreen>

@@ -15,7 +15,7 @@ public class UpdateReceiver extends BroadcastReceiver {
 
         if (status == PackageInstaller.STATUS_PENDING_USER_ACTION) {
             Intent confirm = intent.getParcelableExtra(Intent.EXTRA_INTENT);
-            if (MainActivity.visible && confirm != null) {
+            if (QuadernActivity.visible > 0 && confirm != null) {
                 Updater.prefs(context).edit().remove("ask").apply();
                 context.startActivity(confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             } else {

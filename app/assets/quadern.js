@@ -14,6 +14,7 @@
   const seen = new WeakSet();
   const attached = new WeakSet();
   const edited = new WeakSet();
+  const watched = new WeakSet();
   const systemDark = matchMedia('(prefers-color-scheme: dark)');
 
   let mobile = true;
@@ -156,6 +157,7 @@
 
     const confirmed = saving.confirmed;
     forget();
+    if (!arrived && window.qmBack === false) return toast(confirmed ? 'Hores desades' : 'Enviat');
     if (!arrived) goAgenda();
     toast(confirmed ? 'Hores desades' : 'Enviat. Comprova el dia a l\u2019agenda');
   }
@@ -304,6 +306,94 @@
     update();
   }
 
+  /* ---------- agenda y modo oscuro ---------- */
+
+  const DAY_COLORS = {
+    '255,255,0': 'qm-baixa',
+    '127,255,0': 'qm-festa',
+    '251,196,196': 'qm-pendent',
+    '220,20,60': 'qm-medica',
+    '169,169,169': 'qm-info-day'
+  };
+
+  const rgba = text => (text.match(/[\d.]+/g) || [0, 0, 0, 0]).map(Number);
+
+  function tidyLegend(d) {
+    const old = d.querySelector('.my-legend:not(.qm-legend-old)');
+    if (!old || !d.getElementById('monthView')) return;
+    const days = [...old.querySelectorAll('*')]
+      .map(el => DAY_COLORS[rgba(d.defaultView.getComputedStyle(el).backgroundColor).slice(0, 3)])
+      .filter(Boolean);
+    const labels = [];
+    const walker = d.createTreeWalker(old, 4);
+    while (walker.nextNode()) {
+      const text = walker.currentNode.data.replace(/\s+/g, ' ').trim();
+      if (text) labels.push(text);
+    }
+    if (!days.length || days.length !== labels.length) return;
+
+    const legend = d.createElement('div');
+    legend.className = 'qm-legend';
+    labels.forEach((text, i) => {
+      const item = d.createElement('span');
+      const dot = d.createElement('i');
+      dot.className = days[i];
+      item.append(dot, text);
+      legend.append(item);
+    });
+    old.classList.add('qm-legend-old');
+    old.after(legend);
+  }
+
+  function luminance([r, g, b]) {
+    const [x, y, z] = [r, g, b].map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+    return .2126 * x + .7152 * y + .0722 * z;
+  }
+
+  // qBid tiene muchos fondos blancos sueltos: en oscuro se buscan y se cambian uno a uno
+  function darken(d) {
+    const MARKS = ['qm-surface', 'qm-light-text', 'qm-dark-text'];
+    for (const el of d.querySelectorAll(MARKS.map(m => '.' + m).join())) el.classList.remove(...MARKS);
+    if (!mobile || !dark) return;
+
+    const style = el => d.defaultView.getComputedStyle(el);
+    const all = [...d.body.querySelectorAll('*')].filter(el =>
+      !el.closest('#agendadiv,.qm-legend,.my-legend,svg,script,style') && visible(el));
+
+    const pale = all.filter(el => {
+      const [r, g, b, a = 1] = rgba(style(el).backgroundColor);
+      return a > .5 && Math.min(r, g, b) > 200 && Math.max(r, g, b) - Math.min(r, g, b) < 12;
+    });
+    for (const el of pale) el.classList.add('qm-surface');
+
+    const background = el => {
+      for (; el; el = el.parentElement) {
+        const c = rgba(style(el).backgroundColor);
+        if ((c[3] ?? 1) > .5) return c;
+      }
+      return [15, 27, 35];
+    };
+    const marks = [];
+    for (const el of all) {
+      if (![...el.childNodes].some(n => n.nodeType === 3 && n.data.trim())) continue;
+      const back = luminance(background(el));
+      const text = luminance(rgba(style(el).color));
+      const contrast = (Math.max(back, text) + .05) / (Math.min(back, text) + .05);
+      if (contrast < 4) marks.push([el, back < .2 ? 'qm-light-text' : 'qm-dark-text']);
+    }
+    for (const [el, mark] of marks) el.classList.add(mark);
+  }
+
+  function watch(d) {
+    if (watched.has(d)) return;
+    watched.add(d);
+    let wait = 0;
+    new MutationObserver(() => {
+      clearTimeout(wait);
+      wait = setTimeout(() => { tidyLegend(d); darken(d); }, 80);
+    }).observe(d.body, { childList: true, subtree: true });
+  }
+
   function setViewport() {
     let meta = document.querySelector('meta[name=viewport]');
     if (!meta) {
@@ -329,7 +419,12 @@
     style.media = mobile ? 'all' : 'not all';
     attach(d);
     if (mobile) tidyDay(d);
-    for (const b of d.querySelectorAll('.qm-expand,.qm-eye,.qm-note')) b.hidden = !mobile;
+    if (d === inner()) {
+      if (mobile) tidyLegend(d);
+      darken(d);
+      watch(d);
+    }
+    for (const b of d.querySelectorAll('.qm-expand,.qm-eye,.qm-note,.qm-legend')) b.hidden = !mobile;
     if (d === document) setViewport();
 
     for (const f of d.querySelectorAll('iframe#jspContainer,iframe#contentmain')) {
@@ -354,6 +449,20 @@
       if (!el.closest('#menu_items') && !el.querySelector('a,button,ul') && /^men[uú\\]/i.test(text)) {
         el.classList.add('qm-hide');
       }
+    }
+    const list = side.querySelector('#menu_items');
+    if (window.qmApp && list) {
+      const item = d.createElement('li');
+      const link = d.createElement('a');
+      link.href = '#';
+      link.textContent = 'Configuració de l\u2019app';
+      link.onclick = e => {
+        e.preventDefault();
+        location.href = 'quaderngo:configuracio';
+      };
+      item.append(link);
+      // el último es siempre salir
+      list.insertBefore(item, list.lastElementChild);
     }
     side.addEventListener('click', e => {
       if (e.target.closest('a:not([data-toggle]):not([data-bs-toggle])')) side.classList.remove('qopen');

@@ -51,15 +51,29 @@ class Updater {
         return context.getSharedPreferences("updates", Context.MODE_PRIVATE);
     }
 
-    void check() {
+    interface Result {
+        void show(String text);
+    }
+
+    /** Si la búsqueda la pide el usuario, result recibe el texto que hay que enseñarle. */
+    void check(Result result) {
         new Thread(() -> {
+            String text;
             try {
-                String version = download();
-                if (version != null) activity.runOnUiThread(() -> onReady(version));
+                String version;
+                // los ajustes y la pantalla principal comparten el archivo descargado
+                synchronized (Updater.class) {
+                    version = download();
+                }
+                if (version != null) activity.runOnUiThread(() -> onReady(version, result != null));
+                text = version == null ? activity.getString(R.string.al_dia)
+                        : activity.getString(R.string.nova_descarregada, version);
             } catch (Exception e) {
-                // sin conexión o web caída: ya se mirará la próxima vez
                 Log.i(TAG, "No se ha podido buscar una versión nueva", e);
+                text = activity.getString(R.string.sense_connexio);
             }
+            String message = text;
+            if (result != null) activity.runOnUiThread(() -> result.show(message));
         }).start();
     }
 
@@ -92,16 +106,15 @@ class Updater {
         return latest.getString("versionName");
     }
 
-    private void onReady(String version) {
+    private void onReady(String version, boolean asked) {
         if (activity.isFinishing() || activity.isDestroyed()) return;
         ready = true;
-        if (canInstallSilently() || !MainActivity.visible) return;
+        if (QuadernActivity.visible == 0 || (canInstallSilently() && !asked)) return;
         new AlertDialog.Builder(activity)
-                .setTitle("Hi ha una versió nova")
-                .setMessage("Quadern Go " + version + " ja està descarregada. Si Android et demana permís, accepta'l: "
-                        + "és perquè l'app es pugui actualitzar.")
-                .setPositiveButton("Actualitza", (dialog, which) -> install())
-                .setNegativeButton("Ara no", null)
+                .setTitle(R.string.versio_nova)
+                .setMessage(activity.getString(R.string.versio_nova_text, version))
+                .setPositiveButton(R.string.actualitza, (dialog, which) -> install())
+                .setNegativeButton(R.string.ara_no, null)
                 .show();
     }
 

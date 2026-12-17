@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="configuracio">Configuració de l\'app</string>
+    <string name="aspecte">Aspecte</string>
+    <string name="tema">Tema</string>
+    <string name="segons_mobil">Segons el mòbil</string>
+    <string name="clar">Clar</string>
+    <string name="fosc">Fosc</string>
+    <string name="menta">Menta</string>
+    <string name="mida_text">Mida del text</string>
+    <string name="petita">Petita</string>
+    <string name="normal">Normal</string>
+    <string name="gran">Gran</string>
+    <string name="molt_gran">Molt gran</string>
+    <string name="icona">Icona de l\'app</string>
+    <string name="icona_avis">En canviar la icona pot trigar uns segons, i potser l\'has de tornar a posar a la pantalla d\'inici.</string>
+    <string name="agenda">Agenda</string>
+    <string name="torna">Torna a l\'agenda en desar</string>
+    <string name="torna_text">Si hi ha un error, et quedes al dia.</string>
+    <string name="actualitzacions">Actualitzacions</string>
+    <string name="automatiques">Actualitza automàticament</string>
+    <string name="automatiques_text">Busca versions noves en obrir l\'app.</string>
+    <string name="cerca">Cerca actualitzacions</string>
+    <string name="cercant">Cercant…</string>
+    <string name="al_dia">Ja tens l\'última versió.</string>
+    <string name="nova_descarregada">La versió %1$s està descarregada.</string>
+    <string name="sense_connexio">No s\'ha pogut comprovar. Mira la connexió i torna-ho a provar.</string>
+    <string name="versio">Versió</string>
+    <string name="sobre">Sobre Quadern Go</string>
+    <string name="no_oficial">App no oficial. Es connecta a la pàgina real de qBid, empresaiformacio.org.</string>
+    <string name="web">Web de l\'app</string>
+    <string name="error">Avisa d\'un error</string>
+    <string name="versio_nova">Hi ha una versió nova</string>
+    <string name="versio_nova_text">Quadern Go %1$s ja està descarregada. Si Android et demana permís, accepta\'l: és perquè l\'app es pugui actualitzar.</string>
+    <string name="actualitza">Actualitza</string>
+    <string name="ara_no">Ara no</string>
+</resources>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="temes">
+        <item>@string/segons_mobil</item>
+        <item>@string/clar</item>
+        <item>@string/fosc</item>
+    </string-array>
+    <string-array name="temes_valors" translatable="false">
+        <item>auto</item>
+        <item>clar</item>
+        <item>fosc</item>
+    </string-array>
+    <string-array name="mides">
+        <item>@string/petita</item>
+        <item>@string/normal</item>
+        <item>@string/gran</item>
+        <item>@string/molt_gran</item>
+    </string-array>
+    <string-array name="mides_valors" translatable="false">
+        <item>90</item>
+        <item>100</item>
+        <item>115</item>
+        <item>130</item>
+    </string-array>
+    <string-array name="icones">
+        <item>@string/segons_mobil</item>
+        <item>@string/clar</item>
+        <item>@string/fosc</item>
+        <item>@string/menta</item>
+    </string-array>
+    <string-array name="icones_valors" translatable="false">
+        <item>.MainActivity</item>
+        <item>.IconaClara</item>
+        <item>.IconaFosca</item>
+        <item>.IconaMenta</item>
+    </string-array>
+</resources>

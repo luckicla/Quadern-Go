@@ -6,4 +6,12 @@
         <item name="android:navigationBarColor">@color/barra</item>
         <item name="android:windowLightStatusBar">false</item>
     </style>
+
+    <style name="Configuracio" parent="@android:style/Theme.Material.Light.DarkActionBar">
+        <item name="android:windowBackground">@color/fons</item>
+        <item name="android:colorPrimary">@color/barra</item>
+        <item name="android:colorPrimaryDark">@color/barra</item>
+        <item name="android:colorAccent">#086961</item>
+        <item name="android:navigationBarColor">@color/barra</item>
+    </style>
 </resources>

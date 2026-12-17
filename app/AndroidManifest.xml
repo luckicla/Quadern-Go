@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="io.github.luckicla.quaderngo"
-    android:versionCode="5"
-    android:versionName="1.4">
+    android:versionCode="6"
+    android:versionName="1.5">
 
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34" />
     <uses-permission android:name="android.permission.INTERNET" />
@@ -18,15 +18,67 @@
         android:theme="@style/Quadern"
         android:usesCleartextTraffic="false">
         <activity
-            android:name=".MainActivity"
+            android:name=".QuadernActivity"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false"
+            android:label="@string/configuracio"
+            android:theme="@style/Configuracio" />
+
+        <!-- un alias por icono, solo hay uno activo (ver Prefs.setIcon) -->
+        <activity-alias
+            android:name=".MainActivity"
+            android:enabled="true"
             android:exported="true"
-            android:windowSoftInputMode="adjustResize">
+            android:icon="@mipmap/ic_launcher"
+            android:roundIcon="@mipmap/ic_launcher"
+            android:targetActivity=".QuadernActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity>
+        </activity-alias>
+        <activity-alias
+            android:name=".IconaClara"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/icona_clara"
+            android:roundIcon="@mipmap/icona_clara"
+            android:targetActivity=".QuadernActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".IconaFosca"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/icona_fosca"
+            android:roundIcon="@mipmap/icona_fosca"
+            android:targetActivity=".QuadernActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".IconaMenta"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/icona_menta"
+            android:roundIcon="@mipmap/icona_menta"
+            android:targetActivity=".QuadernActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
         <receiver android:name=".UpdateReceiver" android:exported="false" />
     </application>
 </manifest>

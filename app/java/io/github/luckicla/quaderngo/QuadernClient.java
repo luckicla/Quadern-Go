@@ -1,6 +1,5 @@
 package io.github.luckicla.quaderngo;
 
-import android.content.Context;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -13,24 +12,27 @@ import org.json.JSONObject;
 
 class QuadernClient extends WebViewClient {
 
-    private final Context context;
+    private final QuadernActivity context;
     private final String script;
 
-    QuadernClient(Context context) {
+    QuadernClient(QuadernActivity context) {
         this.context = context;
         script = read("quadern.js").replace("__CSS__", JSONObject.quote(read("quadern.css")));
     }
 
     @Override
     public void onPageFinished(WebView view, String url) {
-        boolean dark = MainActivity.isDark(context.getResources().getConfiguration());
-        view.evaluateJavascript("window.qmDark=" + dark + ";" + script, null);
+        String settings = "window.qmApp=true;window.qmDark=" + Prefs.isDark(context)
+                + ";window.qmBack=" + Prefs.backToAgenda(context) + ";";
+        view.evaluateJavascript(settings + script, null);
     }
 
     // Nada que no sea qBid se abre dentro de la app
     @Override
     public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-        return !request.getUrl().toString().startsWith(MainActivity.HOME);
+        String url = request.getUrl().toString();
+        if (url.equals("quaderngo:configuracio")) context.openSettings();
+        return !url.startsWith(QuadernActivity.HOME);
     }
 
     private String read(String name) {
