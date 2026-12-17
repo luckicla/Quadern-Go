@@ -574,7 +574,7 @@ body:has(#loginForm) #pageFooter li {
 }
 
 #loginForm::before {
-  content: "Entra al teu quadern";
+  content: attr(data-qm-title);
   display: block;
   font: 700 29px/1.15 system-ui;
   letter-spacing: -.4px;
@@ -665,7 +665,7 @@ body:has(#loginForm) #pageFooter li {
 }
 
 #loginForm .form-group.text-right .btn::before {
-  content: "Entra";
+  content: attr(data-qm-label);
 }
 
 #loginForm .form-group.text-right .btn:active {

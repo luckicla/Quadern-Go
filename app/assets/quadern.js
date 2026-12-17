@@ -7,6 +7,29 @@
 
   const CSS = __CSS__;
 
+  // Textos propios: en catalán si el móvil está en catalán, si no en castellano
+  const LANG = /^ca\b/i.test(window.qmLang || navigator.language || '') ? 'ca' : 'es';
+  const TEXT = {
+    ca: {
+      menu: 'Menú', mobile: 'Mòbil', saved: 'Hores desades', sent: 'Enviat',
+      sentCheck: 'Enviat. Comprova el dia a l\u2019agenda',
+      enter: 'Entra', title: 'Entra al teu quadern', show: 'Mostra', hide: 'Amaga',
+      showPass: 'Mostra la contrasenya', hidePass: 'Amaga la contrasenya',
+      note: 'App no oficial. Entres directament a empresaiformacio.org amb el teu compte de sempre.',
+      details: 'Dades del dossier', hideDetails: 'Amaga les dades del dossier',
+      settings: 'Configuració de l\u2019app'
+    },
+    es: {
+      menu: 'Menú', mobile: 'Móvil', saved: 'Horas guardadas', sent: 'Enviado',
+      sentCheck: 'Enviado. Comprueba el día en la agenda',
+      enter: 'Entrar', title: 'Entra en tu cuaderno', show: 'Mostrar', hide: 'Ocultar',
+      showPass: 'Mostrar la contraseña', hidePass: 'Ocultar la contraseña',
+      note: 'App no oficial. Entras directamente en empresaiformacio.org con tu cuenta de siempre.',
+      details: 'Datos del dossier', hideDetails: 'Ocultar los datos del dossier',
+      settings: 'Ajustes de la app'
+    }
+  }[LANG];
+
   // qBid son iframes anidados: document > jspContainer > contentmain
   const outer = () => document.getElementById('jspContainer')?.contentDocument;
   const inner = () => outer()?.getElementById('contentmain')?.contentDocument;
@@ -41,7 +64,7 @@
   }
 
   const menu = barButton('\u2630', () => outer()?.getElementById('sidebar')?.classList.toggle('qopen'));
-  menu.setAttribute('aria-label', 'Menú');
+  menu.setAttribute('aria-label', TEXT.menu);
   const title = barButton('Agenda', () => { forget(); goAgenda(); });
   title.className = 'qm-title';
   const toggle = barButton('Web', () => { forget(); mobile = !mobile; sync(); });
@@ -157,9 +180,9 @@
 
     const confirmed = saving.confirmed;
     forget();
-    if (!arrived && window.qmBack === false) return toast(confirmed ? 'Hores desades' : 'Enviat');
+    if (!arrived && window.qmBack === false) return toast(confirmed ? TEXT.saved : TEXT.sent);
     if (!arrived) goAgenda();
-    toast(confirmed ? 'Hores desades' : 'Enviat. Comprova el dia a l\u2019agenda');
+    toast(confirmed ? TEXT.saved : TEXT.sentCheck);
   }
 
   // Los avisos y peticiones de la propia página dicen si ha ido bien
@@ -218,18 +241,20 @@
     user.enterKeyHint = 'next';
     pass.autocomplete = 'current-password';
     pass.enterKeyHint = 'go';
-    enter.setAttribute('aria-label', 'Entra');
+    enter.setAttribute('aria-label', TEXT.enter);
+    enter.dataset.qmLabel = TEXT.enter;
+    form.dataset.qmTitle = TEXT.title;
 
     const eye = d.createElement('button');
     eye.type = 'button';
     eye.className = 'qm-eye';
-    eye.textContent = 'Mostra';
-    eye.setAttribute('aria-label', 'Mostra la contrasenya');
+    eye.textContent = TEXT.show;
+    eye.setAttribute('aria-label', TEXT.showPass);
     eye.onclick = () => {
       const show = pass.type === 'password';
       pass.type = show ? 'text' : 'password';
-      eye.textContent = show ? 'Amaga' : 'Mostra';
-      eye.setAttribute('aria-label', show ? 'Amaga la contrasenya' : 'Mostra la contrasenya');
+      eye.textContent = show ? TEXT.hide : TEXT.show;
+      eye.setAttribute('aria-label', show ? TEXT.hidePass : TEXT.showPass);
     };
     pass.parentElement.classList.add('qm-pass');
     pass.after(eye);
@@ -243,7 +268,7 @@
 
     const note = d.createElement('p');
     note.className = 'qm-note';
-    note.textContent = 'App no oficial. Entres directament a empresaiformacio.org amb el teu compte de sempre.';
+    note.textContent = TEXT.note;
     form.append(note);
   }
 
@@ -277,6 +302,23 @@
 
   const isCompact = () => window.qmCompact !== false;
   const CONTROLS = 'input:not([type=hidden]),select,textarea,button,.btn,.alert,img[title]';
+
+  const MAX_HOURS = /^\s*(hores|horas)\s+m[aàá]xim/i;
+
+  // La vista compacta empieza en «Hores màximes»: todo lo anterior se pliega
+  function beforeMaxHours(d, hours) {
+    const anchor = [...d.body.querySelectorAll('*')].find(el =>
+      MAX_HOURS.test(el.textContent) && ![...el.children].some(c => MAX_HOURS.test(c.textContent)));
+    if (!anchor || !(anchor.compareDocumentPosition(hours) & 4 || anchor.contains(hours))) return null;
+    const found = [];
+    for (let el = anchor; el.parentElement && el !== d.body; el = el.parentElement) {
+      for (const sibling of el.parentElement.children) {
+        if (sibling === el) break;
+        if (!sibling.matches('script,style,.qm-expand') && sibling.innerText?.trim()) found.push(sibling);
+      }
+    }
+    return { anchor: anchor.closest('.form-group,.row') || anchor, found };
+  }
 
   // Bloques con datos del dossier (sin campos) que hay antes de las horas
   function dossierInfo(d, hours) {
@@ -331,7 +373,9 @@
     updateHours(d);
 
     if (d.querySelector('.qm-expand')) return;
-    const extra = dossierInfo(d, first.closest('.panel') || box || first);
+    const hours = first.closest('.panel') || box || first;
+    const start = beforeMaxHours(d, hours);
+    const extra = start ? start.found : dossierInfo(d, hours);
     if (!extra.length) return;
 
     const b = d.createElement('button');
@@ -339,12 +383,12 @@
     b.className = 'qm-expand';
     b.qmOpen = open => {
       for (const el of extra) el.classList.toggle('qm-info', !open);
-      b.textContent = open ? 'Amaga les dades del dossier' : 'Dades del dossier';
+      b.textContent = open ? TEXT.hideDetails : TEXT.details;
       b.setAttribute('aria-expanded', String(open));
       b.qmIsOpen = open;
     };
     b.onclick = () => b.qmOpen(!b.qmIsOpen);
-    extra[0].before(b);
+    (start ? start.anchor : extra[0]).before(b);
     b.qmOpen(!isCompact());
   }
 
@@ -497,7 +541,7 @@
       const item = d.createElement('li');
       const link = d.createElement('a');
       link.href = '#';
-      link.textContent = 'Configuració de l\u2019app';
+      link.textContent = TEXT.settings;
       link.onclick = e => {
         e.preventDefault();
         location.href = 'quaderngo:configuracio';
@@ -526,7 +570,7 @@
     title.hidden = !mobile;
     title.textContent = !side ? 'Quadern Go' : month ? 'Agenda' : '\u2039 Agenda';
     title.disabled = !side || month;
-    toggle.textContent = mobile ? 'Web' : 'Mòbil';
+    toggle.textContent = mobile ? 'Web' : TEXT.mobile;
     apply(document);
     checkSaved();
   }
