@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="barra">#0C1A24</color>
+    <color name="fons">#0F1B23</color>
+    <color name="icona_fons">#0B151C</color>
+    <color name="icona_full">#1E3A47</color>
+    <color name="icona_capcalera">#2FA893</color>
+    <color name="icona_marca">#8FF0DC</color>
+</resources>

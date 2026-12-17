@@ -1,0 +1,1029 @@
+/* Base */
+
+html,body {
+  width: 100%!important;
+  min-width: 0!important;
+  margin: 0!important;
+  color: #172d39!important;
+  background: #f2f6f7!important;
+  font-family: system-ui,sans-serif!important;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+#jspContainer {
+  position: fixed!important;
+  inset: 50px 0 0!important;
+  height: calc(100% - 50px)!important;
+  width: 100%!important;
+  border: 0!important;
+}
+
+.wrapper:has(#sidebar) {
+  width: 100%!important;
+  min-width: 0!important;
+}
+
+#sidebar {
+  position: fixed!important;
+  inset: 0 auto 0 0!important;
+  width: 260px!important;
+  max-width: 90vw!important;
+  min-width: 0!important;
+  margin: 0!important;
+  transform: none!important;
+  display: none!important;
+  z-index: 2000!important;
+  overflow: auto!important;
+  background: #15394a!important;
+  color: white!important;
+}
+
+#sidebar.qopen {
+  display: block!important;
+  box-shadow: 0 0 0 100vw #12283955;
+}
+
+#sidebar a {
+  display: block;
+  color: white!important;
+  font: 500 16px system-ui!important;
+  padding: 14px!important;
+}
+
+#content:has(#contentmain) {
+  position: fixed!important;
+  inset: 0!important;
+  height: 100%!important;
+  width: 100%!important;
+  min-width: 0!important;
+  padding: 0!important;
+  margin: 0!important;
+}
+
+#contentmain {
+  width: 100%!important;
+  position: fixed!important;
+  inset: 40px 0 0!important;
+  height: calc(100% - 40px)!important;
+  border: 0!important;
+}
+
+#sidebarCollapse {
+  display: none!important;
+}
+
+#titleInfo {
+  font-size: 13px!important;
+  line-height: 20px!important;
+  margin: 0!important;
+  padding: 9px 14px!important;
+  white-space: nowrap;
+  overflow: auto;
+  background: white!important;
+}
+
+body:has(#workingForm) {
+  padding: 8px!important;
+  overflow: auto!important;
+}
+
+#agenda_1,#workingForm {
+  width: 100%!important;
+  min-width: 0!important;
+  margin: 0!important;
+  padding: 0!important;
+  font-size: 15px!important;
+  line-height: 1.45!important;
+}
+
+#workingForm .row {
+  margin: 0!important;
+  display: flex!important;
+  flex-wrap: wrap!important;
+}
+
+#workingForm .col-md-6 {
+  flex: 0 0 100%!important;
+  width: 100%!important;
+  max-width: 100%!important;
+  padding: 0!important;
+  float: none!important;
+}
+
+#workingForm .col-md-6:has(#agendadiv) {
+  order: -1;
+}
+
+#workingForm :is(.card,.panel) {
+  border: 1px solid #dfe8eb!important;
+  border-radius: 16px!important;
+  background: white!important;
+  margin: 0 0 12px!important;
+  box-shadow: 0 2px 6px #1233aa06;
+}
+
+#workingForm :is(.card-body,.panel-body) {
+  padding: 10px!important;
+  overflow-x: auto;
+}
+
+#workingForm :is(.card-header,.panel-heading,.panel-footer,.card-footer) {
+  border: 0!important;
+  background: #e0f0ef!important;
+  color: #114848!important;
+  padding: 12px!important;
+  border-radius: 12px!important;
+  font-weight: 650;
+  overflow: auto;
+}
+
+#workingForm a:not(.btn) {
+  color: #00696a!important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+#workingForm .btn {
+  min-height: 42px;
+  border-radius: 10px!important;
+  font-size: 15px!important;
+}
+
+#workingForm .btn-primary {
+  background: #086961!important;
+  color: white!important;
+  border-color: #086961!important;
+}
+
+#workingForm .form-group {
+  margin: 0 0 10px!important;
+  padding: 8px 0!important;
+  border-bottom: 1px solid #e6edef;
+}
+
+#workingForm [class*="col-sm-"] {
+  float: none!important;
+  width: 100%!important;
+  max-width: 100%!important;
+  flex: 0 0 100%!important;
+  text-align: left!important;
+  padding: 3px 4px!important;
+  overflow-wrap: anywhere;
+}
+
+#workingForm div[id^="activitat"]:has(select) {
+  display: flex!important;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+#workingForm div[id^="activitat"]>.col-sm-10 {
+  order: -1;
+  flex: 1 1 155px!important;
+}
+
+#workingForm div[id^="activitat"]>.col-sm-2 {
+  flex: 0 0 112px!important;
+}
+
+#workingForm :is(input:not([type=hidden]):not([type=checkbox]):not([type=radio]),select,textarea) {
+  font-size: 16px!important;
+  min-height: 45px!important;
+  max-width: 100%!important;
+  border: 1px solid #9bb9bb!important;
+  border-radius: 10px!important;
+  padding: 6px!important;
+}
+
+#workingForm textarea {
+  min-height: 100px!important;
+}
+
+#agendadiv {
+  overflow: auto;
+  width: 100%!important;
+}
+
+#agendadiv table {
+  width: 100%!important;
+  min-width: 0!important;
+}
+
+#monthView {
+  table-layout: fixed!important;
+  border-spacing: 3px!important;
+  border-collapse: separate!important;
+}
+
+#monthView td {
+  font: 500 13px system-ui!important;
+  text-align: center!important;
+  padding: 0!important;
+  min-width: 0!important;
+  overflow-wrap: anywhere;
+}
+
+#monthView td[id^=cellDay] {
+  height: 43px!important;
+  border-radius: 10px!important;
+  border: 1px solid #162e3718!important;
+  font-size: 16px!important;
+}
+
+#monthView .AgCellSelected {
+  outline: 2px solid #084e55!important;
+  outline-offset: -2px;
+}
+
+#monthView td a {
+  display: block;
+  padding: 8px 0;
+}
+
+#workingForm .my-legend {
+  font-size: 13px!important;
+  line-height: 1.6!important;
+}
+
+#titleInfo {
+  display: none!important;
+}
+
+#contentmain {
+  inset: 0!important;
+  height: 100%!important;
+}
+
+#workingForm.form-horizontal .panel {
+  border: none!important;
+  box-shadow: none!important;
+  border-radius: 0!important;
+}
+
+#workingForm.form-horizontal .panel-body {
+  padding: 5px!important;
+}
+
+#workingForm.form-horizontal .form-group {
+  font-size: 14px;
+  line-height: 1.35;
+  margin: 0!important;
+}
+
+#workingForm.form-horizontal .panel-heading {
+  font-size: 14px!important;
+  padding: 9px!important;
+  border-radius: 8px!important;
+}
+
+#workingForm div[id^=activitat]:has(select) {
+  display: grid!important;
+  grid-template-columns: minmax(0,1fr) 108px;
+  gap: 4px;
+  align-items: center;
+  padding: 10px 0!important;
+}
+
+#workingForm div[id^=activitat]:has(select)::before,#workingForm div[id^=activitat]:has(select)::after {
+  display: none!important;
+}
+
+#workingForm div[id^=activitat]>label.col-sm-9 {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0!important;
+  font-size: 14px!important;
+  font-weight: 500!important;
+}
+
+#workingForm div[id^=activitat]>.col-sm-1 {
+  grid-column: 1;
+  grid-row: 2;
+  color: #536879;
+  font-size: 12px;
+  padding: 0 4px!important;
+  margin: 0!important;
+}
+
+#workingForm div[id^=activitat]>.col-sm-2 {
+  grid-column: 2;
+  grid-row: 1/3;
+  padding: 0!important;
+}
+
+#workingForm div[id^=activitat] select {
+  width: 100%!important;
+  min-width: 0!important;
+  font: 600 14px system-ui!important;
+  color: #085b60!important;
+  background: #e4f6f3!important;
+  border: 1px solid #b1dbd6!important;
+  border-radius: 12px!important;
+  appearance: auto!important;
+}
+
+#workingForm div[id^=activitat] select:disabled {
+  opacity: .55;
+}
+
+#workingForm .panel-footer .btn {
+  display: block!important;
+  width: 100%!important;
+  margin: 4px 0!important;
+  padding: 12px!important;
+}
+
+#workingForm .panel-footer .btn-danger {
+  background: #fff!important;
+  color: #973940!important;
+  border-color: #ecd2d7!important;
+}
+
+#workingForm .qm-section {
+  font-weight: 650!important;
+  font-size: 13px!important;
+  color: #20506e;
+  background: #edf4f9;
+  border-radius: 8px;
+  padding: 10px!important;
+}
+
+#workingForm .qm-section label {
+  margin: 0!important;
+  font-weight: inherit!important;
+}
+
+#workingForm .qm-info {
+  display: none!important;
+}
+
+#workingForm .qm-expand {
+  background: white;
+  border: 1px solid #cddce2;
+  color: #16405b;
+  border-radius: 9px;
+  padding: 10px 14px;
+  font: 500 14px system-ui;
+  margin: 6px 0;
+  width: 100%;
+}
+
+#sidebar.qopen {
+  width: min(310px,86vw)!important;
+  background: #fff!important;
+  color: #193e59!important;
+  padding: 18px 14px!important;
+  border-radius: 0 20px 20px 0!important;
+  box-shadow: 0 15px 48px #0f263747!important;
+}
+
+#sidebar.qopen :is(.container,.row,.row-fluid,.sidebar-menu,.sidebar-header,#contenedorLogo,[class*=col-],.navbar-nav,#menu_items,#menu_items>li,.dropdown) {
+  display: block!important;
+  float: none!important;
+  position: static!important;
+  background: transparent!important;
+  width: 100%!important;
+  max-width: none!important;
+  margin: 0!important;
+  padding: 0!important;
+  min-height: 0!important;
+  height: auto!important;
+  border: 0!important;
+  box-shadow: none!important;
+}
+
+#sidebar.qopen :is(.navbar-toggle,.menu-toggle,.navbar-header:has(.navbar-toggle),.sidebar-menu button:not(#LogoPrincipal),#menu_items:before,.sidebar-menu:before,.sidebar-menu:after) {
+  display: none!important;
+  content: none!important;
+}
+
+#sidebar.qopen .sidebar-menu :is(.navbar-collapse,.collapse:has(#menu_items),.navbar) {
+  display: block!important;
+  height: auto!important;
+  overflow: visible!important;
+  margin: 0!important;
+  padding: 0!important;
+  border: none!important;
+  background: transparent!important;
+}
+
+#sidebar.qopen #LogoPrincipal {
+  background: #e8f4f3!important;
+  border: 0!important;
+  border-radius: 12px!important;
+  font: 600 14px system-ui!important;
+  color: #10534f!important;
+  padding: 10px!important;
+}
+
+#sidebar.qopen a {
+  float: none!important;
+  border: 0!important;
+  text-shadow: none!important;
+  box-shadow: none!important;
+  background: none!important;
+  color: #193e59!important;
+  text-decoration: none!important;
+  line-height: 24px!important;
+  border-radius: 12px!important;
+  padding: 12px!important;
+  overflow-wrap: anywhere!important;
+  white-space: normal!important;
+  margin: 3px 0!important;
+}
+
+#sidebar.qopen li {
+  list-style: none!important;
+  border: 0!important;
+  background: none!important;
+}
+
+#sidebar.qopen .navbar-nav a:not(#menu_items a) {
+  font: 600 15px system-ui!important;
+  padding: 17px 10px!important;
+  background: #edf5fa!important;
+}
+
+#sidebar.qopen #menu_items {
+  margin-top: 16px!important;
+  border-top: 1px solid #dee8ed!important;
+  padding-top: 10px!important;
+}
+
+#sidebar.qopen #menu_items>li:first-child>a,#sidebar.qopen a:active {
+  background: #e1f4ef!important;
+  color: #006359!important;
+}
+
+#sidebar.qopen #menu_items>li:last-child>a {
+  color: #a53845!important;
+}
+
+#sidebar.qopen #menu_items>li>a span {
+  margin-right: 9px;
+}
+
+#sidebar.qopen .qm-hide {
+  display: none!important;
+}
+
+#qmshade {
+  position: fixed;
+  inset: 0;
+  background: #11294060;
+  z-index: 1999;
+  display: none;
+}
+
+body:has(#sidebar.qopen) #qmshade {
+  display: block;
+}
+
+/* Inicio de sesión */
+
+html.qm {
+  --fons: #f2f6f7;
+  --targeta: #fff;
+  --text: #123449;
+  --suau: #55707f;
+  --vora: #a9c0cb;
+  --camp: #fff;
+  --accent: #086961;
+  --sobre-accent: #fff;
+  --error: #b3262e;
+  --error-fons: #fdecec;
+}
+
+html.qm-dark {
+  color-scheme: dark;
+  --fons: #0f1b23;
+  --targeta: #172832;
+  --text: #e4eef2;
+  --suau: #9db4bf;
+  --vora: #486270;
+  --camp: #0f1b23;
+  --accent: #5fd6c0;
+  --sobre-accent: #06302b;
+  --error: #ff9a9a;
+  --error-fons: #3d2024;
+}
+
+body:has(#loginForm) {
+  background: var(--fons) !important;
+  color: var(--text) !important;
+  overflow: auto !important;
+  height: auto !important;
+  min-height: 100vh;
+  padding: 0 22px !important;
+}
+
+body:has(#loginForm) :is(#pageHeader, #pageFooter, #pageBody, #pageHeader div:not(#cambraImage), #pageBody div:has(#loginForm), #pageFooter div:not(.footer-column)) {
+  position: static !important;
+  float: none !important;
+  display: block !important;
+  width: 100% !important;
+  max-width: 420px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+body:has(#loginForm) :is(#pageHeader #cambraImage, #pageFooter .row .footer-column, #pageBody .col-md-3:has(a[href*="play.google"]), #pageBody .col-sm-7:has(img):not(:has(form))) {
+  display: none !important;
+}
+
+body:has(#loginForm) #pageHeader .links {
+  text-align: right;
+  padding: 14px 0 0 !important;
+}
+
+body:has(#loginForm) :is(#pageHeader, #pageFooter) a {
+  display: inline-block;
+  padding: 10px 4px;
+  font: 14px system-ui !important;
+  color: var(--suau) !important;
+}
+
+body:has(#loginForm) #pageHeader .glyphicon {
+  color: inherit;
+}
+
+body:has(#loginForm) #pageFooter ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 14px;
+  padding: 8px 0 24px !important;
+}
+
+body:has(#loginForm) #pageFooter li {
+  margin: 0 !important;
+}
+
+#loginForm {
+  margin: 5vh 0 20px !important;
+  color: var(--text);
+}
+
+#loginForm::before {
+  content: "Entra al teu quadern";
+  display: block;
+  font: 700 29px/1.15 system-ui;
+  letter-spacing: -.4px;
+}
+
+#loginForm::after {
+  content: none;
+}
+
+#loginForm .form-group {
+  margin: 0 !important;
+}
+
+#loginForm .form-group:has([name=username]) {
+  margin-top: 26px !important;
+}
+
+#loginForm label {
+  display: block;
+  margin: 0 0 6px !important;
+  padding: 0 !important;
+  font: 600 15px system-ui !important;
+  color: var(--text) !important;
+}
+
+#loginForm input:is([name=username], [name=password]) {
+  display: block;
+  width: 100% !important;
+  height: 54px !important;
+  margin: 0 0 18px !important;
+  padding: 0 16px !important;
+  font: 17px system-ui !important;
+  color: var(--text) !important;
+  background: var(--camp) !important;
+  border: 1.5px solid var(--vora) !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+}
+
+#loginForm input:is([name=username], [name=password]):focus {
+  border-color: var(--accent) !important;
+  outline: 3px solid color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+#loginForm input[style*="3px"]:is([name=username], [name=password]) {
+  border-color: var(--error) !important;
+}
+
+#loginForm .qm-pass {
+  position: relative;
+}
+
+#loginForm .qm-pass input[name=password] {
+  padding-right: 92px !important;
+}
+
+#loginForm .qm-eye {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--accent);
+  font: 600 14px system-ui;
+}
+
+#loginForm .form-group.text-right {
+  display: block !important;
+  margin-top: 4px !important;
+}
+
+#loginForm .form-group.text-right label,
+#loginForm .form-group.text-right .glyphicon {
+  display: none !important;
+}
+
+#loginForm .form-group.text-right .btn {
+  width: 100% !important;
+  height: 54px !important;
+  border: 0 !important;
+  border-radius: 14px !important;
+  background: var(--accent) !important;
+  color: var(--sobre-accent) !important;
+  font: 700 17px system-ui !important;
+}
+
+#loginForm .form-group.text-right .btn::before {
+  content: "Entra";
+}
+
+#loginForm .form-group.text-right .btn:active {
+  filter: brightness(.9);
+}
+
+#loginForm a.link {
+  display: block;
+  padding: 16px 0;
+  text-align: center;
+  font: 600 15px system-ui;
+  color: var(--accent) !important;
+}
+
+#loginForm a.link u {
+  text-underline-offset: 4px;
+}
+
+#loginForm #messageBox {
+  margin: 0 0 16px !important;
+  color: var(--error);
+  font: 15px/1.45 system-ui;
+}
+
+#loginForm #messageBox .alert {
+  float: none;
+  width: 100%;
+  margin: 0;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--error-fons);
+  color: var(--error);
+  font-size: 15px !important;
+}
+
+#loginForm .qm-note {
+  margin: 10px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid color-mix(in srgb, var(--vora) 45%, transparent);
+  text-align: center;
+  font: 14px/1.45 system-ui;
+  color: var(--suau);
+}
+
+/* Recuperar contrasenya i Contacta'ns */
+
+body:has(#loginForm) .modal-dialog {
+  width: auto !important;
+  max-width: 440px;
+  margin: 18px auto !important;
+}
+
+body:has(#loginForm) .modal-content {
+  border: 0;
+  border-radius: 20px;
+  background: var(--targeta);
+  color: var(--text);
+  font: 15px/1.5 system-ui;
+}
+
+body:has(#loginForm) .modal:is(#restorePassword, #contacte) {
+  padding: 0 14px !important;
+}
+
+body:has(#loginForm) .modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 8px 4px 20px;
+  border: 0;
+}
+
+body:has(#loginForm) .modal-header::before,
+body:has(#loginForm) .modal-header::after {
+  content: none;
+}
+
+body:has(#loginForm) .modal-title {
+  margin: 0;
+  font: 700 20px system-ui;
+}
+
+body:has(#loginForm) .modal-header .close {
+  order: 2;
+  width: 46px;
+  height: 46px;
+  margin: 0;
+  color: var(--text);
+  opacity: 1;
+  text-shadow: none;
+}
+
+body:has(#loginForm) .modal-body {
+  padding: 10px 20px;
+}
+
+body:has(#loginForm) .modal-body a {
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+
+body:has(#loginForm) #restorePassword .form-group {
+  margin: 14px 0 0;
+}
+
+body:has(#loginForm) #restorePassword label {
+  margin-bottom: 6px;
+  font: 600 15px system-ui;
+  color: var(--text);
+}
+
+body:has(#loginForm) #restorePassword .input-group {
+  display: block;
+  width: 100%;
+}
+
+body:has(#loginForm) #restorePassword .input-group-addon {
+  display: none;
+}
+
+body:has(#loginForm) #restorePassword input {
+  float: none;
+  width: 100% !important;
+  height: 52px !important;
+  padding: 0 16px !important;
+  font: 17px system-ui !important;
+  color: var(--text) !important;
+  background: var(--camp) !important;
+  border: 1.5px solid var(--vora) !important;
+  border-radius: 14px !important;
+}
+
+body:has(#loginForm) #restorePassword .modal-footer {
+  padding: 16px 20px 20px;
+  border: 0;
+}
+
+body:has(#loginForm) #restorePassword .modal-footer .btn {
+  width: 100%;
+  height: 52px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--accent);
+  color: var(--sobre-accent);
+  font: 700 16px system-ui;
+}
+
+/* Avís de cookies */
+
+#portlet_gdpr_block .portlet_cookies {
+  bottom: 0 !important;
+  max-height: 80vh;
+  overflow: auto;
+  padding: 8px 20px 20px !important;
+  border-radius: 20px 20px 0 0;
+  background: var(--targeta) !important;
+}
+
+#portlet_gdpr_block .container {
+  display: block !important;
+  width: 100% !important;
+  padding: 0 !important;
+}
+
+#portlet_gdpr_block .titol {
+  font: 700 18px system-ui !important;
+  color: var(--text) !important;
+}
+
+#portlet_gdpr_block .descripcio {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 8px 0 14px !important;
+  font: 14px/1.5 system-ui !important;
+  color: var(--suau) !important;
+}
+
+#portlet_gdpr_block .descripcio a {
+  color: var(--accent);
+}
+
+#portlet_gdpr_block :is(.boto, .boto2) {
+  position: static !important;
+  display: grid !important;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: 100% !important;
+  height: auto !important;
+  padding: 0 !important;
+}
+
+#portlet_gdpr_block :is(.boto2, .configurar) {
+  grid-column: 1 / -1;
+}
+
+#portlet_gdpr_block .boto button {
+  height: 48px;
+  margin: 0 !important;
+  padding: 0 8px !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: var(--accent) !important;
+  color: var(--sobre-accent) !important;
+  font: 600 15px system-ui !important;
+}
+
+#portlet_gdpr_block .boto .configurar {
+  order: 2;
+  background: transparent !important;
+  color: var(--accent) !important;
+}
+
+#portlet_gdpr.modal_cookies {
+  left: 12px !important;
+  right: 12px;
+  width: auto !important;
+  margin: 0 !important;
+  border-radius: 20px;
+  background: var(--targeta);
+  color: var(--text);
+}
+
+#portlet_gdpr .modal-footer_cookies {
+  background: transparent;
+  border-color: var(--vora);
+}
+
+#portlet_gdpr :is(a, .close) {
+  color: var(--accent);
+}
+
+#portlet_gdpr a:is(.desar, .acceptar, .refusar) {
+  margin: 3px 0;
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+}
+
+/* Mode fosc */
+
+html.qm-dark,
+html.qm-dark body {
+  color: var(--text) !important;
+  background: var(--fons) !important;
+}
+
+html.qm-dark #workingForm :is(.card, .panel, .panel-body, .card-body) {
+  background: var(--targeta) !important;
+  border-color: #2b414d !important;
+  color: var(--text) !important;
+}
+
+html.qm-dark #workingForm :is(.card-header, .panel-heading, .panel-footer, .card-footer) {
+  background: #1d3b42 !important;
+  color: #c9efe6 !important;
+}
+
+html.qm-dark #workingForm :is(label, p, h1, h2, h3, h4, h5) {
+  color: inherit !important;
+}
+
+html.qm-dark #workingForm a:not(.btn) {
+  color: #7fe0cd !important;
+}
+
+html.qm-dark #workingForm .form-group {
+  border-color: #2b414d;
+}
+
+html.qm-dark #workingForm :is(input:not([type=hidden]):not([type=checkbox]):not([type=radio]), select, textarea) {
+  background: var(--camp) !important;
+  border-color: var(--vora) !important;
+  color: var(--text) !important;
+}
+
+html.qm-dark #workingForm div[id^=activitat] select {
+  background: #173f40 !important;
+  border-color: #2f6763 !important;
+  color: #c9f5ea !important;
+}
+
+html.qm-dark #workingForm div[id^=activitat] > .col-sm-1 {
+  color: var(--suau);
+}
+
+html.qm-dark #workingForm .btn-primary {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: var(--sobre-accent) !important;
+}
+
+html.qm-dark #workingForm .panel-footer .btn-danger {
+  background: transparent !important;
+  border-color: #7b4046 !important;
+  color: #ffabab !important;
+}
+
+html.qm-dark #workingForm .qm-section {
+  background: #1b3140;
+  color: #cbe2f0;
+}
+
+html.qm-dark #workingForm .qm-expand {
+  background: transparent;
+  border-color: var(--vora);
+  color: var(--text);
+}
+
+/* Els colors del calendari volen dir coses: es queda en clar */
+html.qm-dark #agendadiv {
+  color-scheme: light;
+  padding: 6px;
+  border-radius: 14px;
+  background: #e3ebee !important;
+  color: #172d39 !important;
+}
+
+html.qm-dark #agendadiv a:not(.btn) {
+  color: #00595a !important;
+}
+
+html.qm-dark #workingForm .my-legend {
+  padding: 8px;
+  border-radius: 12px;
+  background: #e3ebee;
+  color: #172d39;
+}
+
+html.qm-dark #sidebar.qopen {
+  background: var(--targeta) !important;
+  color: var(--text) !important;
+}
+
+html.qm-dark #sidebar.qopen a {
+  color: var(--text) !important;
+}
+
+html.qm-dark #sidebar.qopen :is(#LogoPrincipal, .navbar-nav a:not(#menu_items a)) {
+  background: #1d3b42 !important;
+  color: #c9efe6 !important;
+}
+
+html.qm-dark #sidebar.qopen #menu_items {
+  border-color: #2b414d !important;
+}
+
+html.qm-dark #sidebar.qopen #menu_items > li:first-child > a,
+html.qm-dark #sidebar.qopen a:active {
+  background: #1d4a48 !important;
+  color: #a9f0e0 !important;
+}
+
+html.qm-dark #sidebar.qopen #menu_items > li:last-child > a {
+  color: #ffabab !important;
+}
+
+html.qm-dark :is(.modal-content, .ui-dialog) {
+  background: var(--targeta) !important;
+  color: var(--text) !important;
+}
