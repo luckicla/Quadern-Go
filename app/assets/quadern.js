@@ -275,35 +275,77 @@
     d.addEventListener('invalid', forget, true);
   }
 
+  const isCompact = () => window.qmCompact !== false;
+  const CONTROLS = 'input:not([type=hidden]),select,textarea,button,.btn,.alert,img[title]';
+
+  // Bloques con datos del dossier (sin campos) que hay antes de las horas
+  function dossierInfo(d, hours) {
+    const found = [];
+    const keep = el => /\b(data|fecha|hores|horas|total)\b/i.test(el.innerText) && el.innerText.length < 80;
+    const collect = (el, depth) => {
+      if (el.matches('script,style,.panel-heading,.card-header') || !el.innerText?.trim() || keep(el)) return;
+      if (!el.matches(CONTROLS) && !el.querySelector(CONTROLS)) return found.push(el);
+      if (depth < 3) for (const child of el.children) collect(child, depth + 1);
+    };
+    for (let el = hours; el && el.parentElement && el !== d.body; el = el.parentElement) {
+      for (const sibling of el.parentElement.children) {
+        if (sibling === el) break;
+        collect(sibling, 0);
+      }
+    }
+    return found;
+  }
+
+  function updateHours(d) {
+    let minutes = 0;
+    for (const select of d.querySelectorAll('#workingForm [id^=activitat] select')) {
+      const text = select.selectedOptions[0]?.textContent || '';
+      const time = text.match(/(\d+):(\d{2})/);
+      if (time) minutes += time[1] * 60 + +time[2];
+      select.closest('[id^=activitat]')?.classList.toggle('qm-filled', select.selectedIndex > 0);
+    }
+    const total = d.querySelector('.qm-total');
+    if (total) total.textContent = `Total: ${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, '0')} h`;
+  }
+
   function tidyDay(d) {
-    const box = dayForm(d)?.closest('.panel-body');
-    if (!box) return;
-    for (const el of box.children) {
-      if (el.matches('.form-group') && !el.querySelector('input,select,textarea,button,a') &&
-          /^\d+\.\s/.test(el.innerText.trim())) el.classList.add('qm-section');
+    const first = dayForm(d);
+    if (!first) return;
+    const box = first.closest('.panel-body');
+    if (box) {
+      for (const el of box.children) {
+        if (el.matches('.form-group') && !el.querySelector('input,select,textarea,button,a') &&
+            /^\d+\.\s/.test(el.innerText.trim())) el.classList.add('qm-section');
+      }
     }
 
-    const panel = box.closest('.panel');
-    const wrap = panel?.parentElement;
-    if (!wrap || wrap.querySelector('.qm-expand')) return;
-    const extra = [...wrap.children].filter(el =>
-      el !== panel && el.compareDocumentPosition(panel) & 4 && el.matches('.row,.form-group') &&
-      !el.querySelector('input:not([type=hidden]),select,textarea,button,#horesI,img[title],.alert') &&
-      !/hores|horas|modalitat|data:|fecha:/i.test(el.innerText));
+    const footer = first.closest('.panel')?.querySelector('.panel-footer');
+    if (footer && !footer.querySelector('.qm-total')) {
+      const total = d.createElement('span');
+      total.className = 'qm-total';
+      footer.prepend(total);
+      d.addEventListener('change', e => {
+        if (e.target.closest?.('[id^=activitat]')) updateHours(d);
+      });
+    }
+    updateHours(d);
+
+    if (d.querySelector('.qm-expand')) return;
+    const extra = dossierInfo(d, first.closest('.panel') || box || first);
     if (!extra.length) return;
 
     const b = d.createElement('button');
-    let open = false;
-    const update = () => {
-      for (const el of extra) el.classList.toggle('qm-info', !open);
-      b.textContent = open ? 'Amaga els detalls' : 'Detalls del dossier';
-      b.setAttribute('aria-expanded', String(open));
-    };
     b.type = 'button';
     b.className = 'qm-expand';
-    b.onclick = () => { open = !open; update(); };
+    b.qmOpen = open => {
+      for (const el of extra) el.classList.toggle('qm-info', !open);
+      b.textContent = open ? 'Amaga les dades del dossier' : 'Dades del dossier';
+      b.setAttribute('aria-expanded', String(open));
+      b.qmIsOpen = open;
+    };
+    b.onclick = () => b.qmOpen(!b.qmIsOpen);
     extra[0].before(b);
-    update();
+    b.qmOpen(!isCompact());
   }
 
   /* ---------- agenda y modo oscuro ---------- */
@@ -424,7 +466,7 @@
       darken(d);
       watch(d);
     }
-    for (const b of d.querySelectorAll('.qm-expand,.qm-eye,.qm-note,.qm-legend')) b.hidden = !mobile;
+    for (const b of d.querySelectorAll('.qm-expand,.qm-eye,.qm-note,.qm-legend,.qm-total')) b.hidden = !mobile;
     if (d === document) setViewport();
 
     for (const f of d.querySelectorAll('iframe#jspContainer,iframe#contentmain')) {
@@ -491,6 +533,10 @@
 
   // La app lo consulta antes de actualizarse
   window.qmBusy = () => !!saving || [outer(), inner()].some(d => d && edited.has(d));
+  window.qmSetCompact = value => {
+    window.qmCompact = value;
+    for (const b of inner()?.querySelectorAll('.qm-expand') || []) b.qmOpen?.(!value);
+  };
   window.qmSetDark = value => { dark = value; sync(); };
   if (typeof window.qmDark !== 'boolean') {
     systemDark.addEventListener('change', e => window.qmSetDark(e.matches));

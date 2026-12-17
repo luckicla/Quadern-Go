@@ -23,7 +23,8 @@ class QuadernClient extends WebViewClient {
     @Override
     public void onPageFinished(WebView view, String url) {
         String settings = "window.qmApp=true;window.qmDark=" + Prefs.isDark(context)
-                + ";window.qmBack=" + Prefs.backToAgenda(context) + ";";
+                + ";window.qmBack=" + Prefs.backToAgenda(context)
+                + ";window.qmCompact=" + Prefs.compact(context) + ";";
         view.evaluateJavascript(settings + script, null);
     }
 

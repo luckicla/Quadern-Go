@@ -29,6 +29,11 @@
     <PreferenceCategory android:title="@string/agenda">
         <SwitchPreference
             android:defaultValue="true"
+            android:key="compacte"
+            android:summary="@string/compacte_text"
+            android:title="@string/compacte" />
+        <SwitchPreference
+            android:defaultValue="true"
             android:key="torna"
             android:summary="@string/torna_text"
             android:title="@string/torna" />

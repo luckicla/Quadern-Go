@@ -34,4 +34,6 @@
     <string name="versio_nova_text">Quadern Go %1$s ya está descargada. Si Android te pide permiso, acéptalo: es para que la app se pueda actualizar.</string>
     <string name="actualitza">Actualizar</string>
     <string name="ara_no">Ahora no</string>
+    <string name="compacte">Vista del día compacta</string>
+    <string name="compacte_text">Oculta los datos del dossier y va directo a las horas.</string>
 </resources>

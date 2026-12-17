@@ -70,6 +70,7 @@ public class QuadernActivity extends Activity {
         web.setBackgroundColor(themed.getColor(R.color.fons));
         web.getSettings().setTextZoom(Prefs.textZoom(this));
         web.evaluateJavascript("window.qmBack=" + Prefs.backToAgenda(this)
+                + ";window.qmSetCompact && qmSetCompact(" + Prefs.compact(this) + ")"
                 + ";window.qmSetDark && qmSetDark(" + Prefs.isDark(this) + ")", null);
     }
 

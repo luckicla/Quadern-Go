@@ -13,6 +13,7 @@ final class Prefs {
     static final String ICON = "icona";
     static final String TEXT = "text";
     static final String BACK = "torna";
+    static final String COMPACT = "compacte";
     static final String UPDATES = "actualitza";
 
     // .MainActivity es el nombre de siempre: así no se pierde el icono de quien ya tenía la app
@@ -30,6 +31,10 @@ final class Prefs {
 
     static boolean backToAgenda(Context context) {
         return get(context).getBoolean(BACK, true);
+    }
+
+    static boolean compact(Context context) {
+        return get(context).getBoolean(COMPACT, true);
     }
 
     static int textZoom(Context context) {

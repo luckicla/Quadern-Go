@@ -357,7 +357,7 @@ body:has(#workingForm) {
   font-weight: inherit!important;
 }
 
-#workingForm .qm-info {
+html.qm .qm-info {
   display: none!important;
 }
 
@@ -1026,28 +1026,30 @@ html.qm-dark .qm-dark-text:not(#_):not(#_):not(#_) {
 /* Agenda */
 
 html.qm {
-  --info: #d5ebe7;
-  --info-text: #0d4f4b;
-  --pendent: #fbd3d3;
-  --pendent-text: #7a1f28;
-  --baixa: #ffe873;
-  --baixa-text: #4d4000;
-  --festa: #c8ec9f;
-  --festa-text: #2c4d0c;
-  --medica: #cf2742;
+  --info: #cdebd9;
+  --info-text: #12513a;
+  --pendent: #ffdcc7;
+  --pendent-text: #8a3a0b;
+  --baixa: #fff0a0;
+  --baixa-text: #5a4a00;
+  --festa: #e0dbff;
+  --festa-text: #3d2f8f;
+  --medica: #d63a52;
   --medica-text: #fff;
+  --buit: #eef3f5;
 }
 
 html.qm-dark {
-  --info: #1f4b49;
-  --info-text: #bdeee4;
-  --pendent: #5b2b34;
-  --pendent-text: #ffcbd0;
-  --baixa: #6a5911;
-  --baixa-text: #fff0a3;
-  --festa: #37591d;
-  --festa-text: #d6f6b3;
-  --medica: #b8253e;
+  --info: #1d4d39;
+  --info-text: #b6f0d0;
+  --pendent: #5a3318;
+  --pendent-text: #ffd3b4;
+  --baixa: #5c5016;
+  --baixa-text: #ffeb8f;
+  --festa: #393267;
+  --festa-text: #ddd6ff;
+  --medica: #c4324c;
+  --buit: #1b2c36;
 }
 
 html.qm body:has(#monthView) {
@@ -1285,4 +1287,86 @@ html.qm body:has(#monthView) .list-group-item a {
 
 html.qm body:has(#monthView) a.list-group-item {
   color: var(--accent) !important;
+}
+
+html.qm #monthView td.AgCell[id^=cellDay],
+html.qm #monthView td.AgCellF[id^=cellDay] {
+  background: var(--buit) !important;
+}
+
+html.qm #monthView td[class^=AgCellSelected] {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+/* Dia: les categories es queden a dalt en baixar */
+
+html.qm #workingForm.form-horizontal :is(.panel, .panel-body) {
+  overflow: visible !important;
+}
+
+html.qm #workingForm .qm-section {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin: 10px 0 4px !important;
+  padding: 10px 12px !important;
+  border: 0 !important;
+  border-radius: 10px;
+  background: #dcebf4 !important;
+  color: #173f5a !important;
+  box-shadow: 0 2px 0 var(--fons, #f2f6f7);
+}
+
+html.qm-dark #workingForm .qm-section {
+  background: #1f3a4c !important;
+  color: #d3e8f5 !important;
+}
+
+html.qm #workingForm div[id^=activitat]:has(select) {
+  padding: 6px 2px !important;
+}
+
+html.qm #workingForm div[id^=activitat].qm-filled > label {
+  font-weight: 650 !important;
+}
+
+html.qm #workingForm div[id^=activitat].qm-filled select:not(#_) {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: var(--sobre-accent) !important;
+}
+
+html.qm #workingForm div[id^=activitat]:not(.qm-filled) select:not(#_) {
+  background: transparent !important;
+  color: var(--suau, #55707f) !important;
+}
+
+html.qm #workingForm.form-horizontal .panel-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 -6px 14px #0002;
+}
+
+html.qm .qm-total {
+  flex: 1 0 100%;
+  font: 700 15px system-ui;
+}
+
+html.qm .qm-expand {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin: 4px 0 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--vora, #a9c0cb);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text, #123449);
+  font: 600 14px system-ui;
+  text-align: left;
 }
