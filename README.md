@@ -4,6 +4,8 @@ qBid adaptado al móvil. La app abre la web real (`empresaiformacio.org`) y le c
 
 **No es una app oficial.** No tiene relación con el Consell General de Cambres, la Generalitat ni el Gobierno.
 
+[![Descargar para Android](web/descargar.svg)](https://github.com/luckicla/Quadern-Go/raw/main/descargas/quadern-go.apk)
+
 - Web y descargas: https://luckicla.github.io/Quadern-Go/
 - Android 8 o superior: `descargas/quadern-go.apk`
 - iPhone: `descargas/quadern-go.user.js`, con la extensión [Userscripts](https://apps.apple.com/app/userscripts/id1463298887) en Safari
